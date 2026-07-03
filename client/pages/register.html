@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – SecureAuth</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div class="page-center">
+    <div class="auth-card glass-card">
+
+      <div class="card-header">
+        <div class="logo-icon">🔐</div>
+        <h1>Create Account</h1>
+        <p class="subtitle">Join SecureAuth today — it's free</p>
+      </div>
+
+      <form class="auth-form" id="registerForm" novalidate>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="name" placeholder="Etsubdink Alemu" autocomplete="name" />
+          </div>
+          <span class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <span class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" placeholder="Min 8 characters" autocomplete="new-password" />
+            <button type="button" class="toggle-password" id="togglePass">👁️</button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <span class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="confirmPassword" placeholder="Repeat your password" autocomplete="new-password" />
+            <button type="button" class="toggle-password" id="toggleConf">👁️</button>
+          </div>
+          <span class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+          <span class="btn-text">Create Account</span>
+          <span class="spinner"></span>
+        </button>
+
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="/pages/login.html">Sign in</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    redirectIfAuthed();
+
+    // Password strength
+    const passEl = document.getElementById('password');
+    const fill   = document.getElementById('strengthFill');
+    passEl.addEventListener('input', () => {
+      const score = getPasswordStrength(passEl.value);
+      updateStrengthBar(fill, score);
+      clearFieldError(passEl);
+    });
+
+    document.getElementById('email').addEventListener('input', function() { clearFieldError(this); });
+    document.getElementById('name').addEventListener('input', function() { clearFieldError(this); });
+    document.getElementById('confirmPassword').addEventListener('input', function() { clearFieldError(this); });
+
+    initTogglePassword('togglePass', 'password');
+    initTogglePassword('toggleConf', 'confirmPassword');
+
+    document.getElementById('registerForm').addEventListener('submit', handleRegister);
+  </script>
+</body>
+</html>

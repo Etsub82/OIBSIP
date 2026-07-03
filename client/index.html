@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAuth – Modern Authentication</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <span class="nav-logo">🔐 SecureAuth</span>
+    <div class="nav-links">
+      <a href="/pages/login.html"    class="btn btn-ghost">Login</a>
+      <a href="/pages/register.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Full-Stack Auth System</div>
+      <h1>Secure Access,<br /><span class="gradient-text">Beautifully Built</span></h1>
+      <p>
+        A production-ready authentication system with JWT, bcrypt, MongoDB and a
+        stunning glassmorphism UI. Register, login, and access your dashboard securely.
+      </p>
+      <div class="hero-actions">
+        <a href="/pages/register.html" class="btn btn-primary">Create Account</a>
+        <a href="/pages/login.html"    class="btn btn-outline">Sign In</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="flow-section">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Simple, secure flow from registration to dashboard</p>
+    <div class="flow-steps">
+      <div class="flow-step"><span class="step-num">1</span> Register</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="step-num">2</span> Verify Email</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="step-num">3</span> Login</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="step-num">4</span> JWT Token</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="step-num">5</span> Dashboard</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step"><span class="step-num">6</span> Logout</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <h2 class="section-title" style="text-align:center">Built for the Real World</h2>
+    <p class="section-sub" style="text-align:center">Enterprise-grade security with modern developer experience</p>
+    <div class="features-grid">
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🔑</div>
+        <h3>JWT Authentication</h3>
+        <p>Stateless tokens keep users authenticated across sessions without server-side storage.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🔒</div>
+        <h3>bcrypt Hashing</h3>
+        <p>Passwords are salted and hashed — even database breaches can't expose real passwords.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Protected Routes</h3>
+        <p>Middleware guards ensure only authenticated users can access the dashboard.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🍃</div>
+        <h3>MongoDB</h3>
+        <p>Flexible document storage with Mongoose ODM for clean schema definitions.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">✅</div>
+        <h3>Form Validation</h3>
+        <p>Client and server-side validation with meaningful inline error messages.</p>
+      </div>
+      <div class="feature-card glass-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Modern UI</h3>
+        <p>Glassmorphism, dark mode, gradients, toast notifications and smooth animations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-box glass-card">
+      <h2>Ready to get started?</h2>
+      <p>Create your account in seconds. No credit card required.</p>
+      <div class="cta-actions">
+        <a href="/pages/register.html" class="btn btn-primary">Register Now</a>
+        <a href="/pages/login.html"    class="btn btn-outline">Already have an account?</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 SecureAuth · Built with Node.js, Express & MongoDB</p>
+  </footer>
+
+  <div id="toast-container"></div>
+  <script src="/js/utils.js"></script>
+  <script>
+    // Redirect to dashboard if already logged in
+    if (getToken()) window.location.href = '/pages/dashboard.html';
+  </script>
+</body>
+</html>

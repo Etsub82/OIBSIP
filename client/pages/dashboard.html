@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SecureAuth</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">🔐 SecureAuth</div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-panel="overview">
+          <span class="nav-icon">🏠</span> Overview
+        </a>
+        <a href="#" class="nav-item" data-panel="profile">
+          <span class="nav-icon">👤</span> Profile
+        </a>
+        <a href="#" class="nav-item" data-panel="settings">
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+        <a href="#" class="nav-item" data-panel="notifications">
+          <span class="nav-icon">🔔</span> Notifications
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="logoutBtn" style="color:var(--danger);">
+          <span class="nav-icon">🚪</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">☰</button>
+          <h2 id="panelTitle">Overview</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="avatar" title="Your avatar">?</div>
+        </div>
+      </div>
+
+      <!-- OVERVIEW PANEL -->
+      <div id="panel-overview">
+        <!-- Welcome banner -->
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h3 id="greeting">Hello 👋</h3>
+            <p>You're successfully authenticated. Your session is active.</p>
+          </div>
+          <div class="welcome-emoji">🎉</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(108,99,255,0.15);">🔑</div>
+            <div class="stat-info">
+              <div class="stat-val">Active</div>
+              <div class="stat-label">Session Status</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(52,211,153,0.15);">🛡️</div>
+            <div class="stat-info">
+              <div class="stat-val">Secured</div>
+              <div class="stat-label">Account Security</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(56,189,248,0.15);">🍃</div>
+            <div class="stat-info">
+              <div class="stat-val">MongoDB</div>
+              <div class="stat-label">Database</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(251,146,60,0.15);">🔒</div>
+            <div class="stat-info">
+              <div class="stat-val">bcrypt</div>
+              <div class="stat-label">Password Hash</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE PANEL -->
+      <div id="panel-profile" style="display:none;">
+        <div class="profile-panel glass-card">
+          <h4>Your Profile</h4>
+          <div class="profile-info">
+            <div class="profile-field">
+              <span class="field-label">Full Name</span>
+              <span class="field-value" id="profileName">—</span>
+            </div>
+            <div class="profile-field">
+              <span class="field-label">Email Address</span>
+              <span class="field-value" id="profileEmail">—</span>
+            </div>
+            <div class="profile-field">
+              <span class="field-label">Member Since</span>
+              <span class="field-value" id="profileJoined">—</span>
+            </div>
+            <div class="profile-field">
+              <span class="field-label">Account Status</span>
+              <span class="field-value" style="color:var(--success);">✅ Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PANEL -->
+      <div id="panel-settings" style="display:none;">
+        <div class="profile-panel glass-card">
+          <h4>Settings</h4>
+          <p style="color:var(--muted); margin-top:0.5rem;">Account settings and preferences coming soon.</p>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS PANEL -->
+      <div id="panel-notifications" style="display:none;">
+        <div class="profile-panel glass-card">
+          <h4>Notifications</h4>
+          <p style="color:var(--muted); margin-top:0.5rem;">No new notifications.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/utils.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script>
+    // Panel switching
+    const panels = ['overview', 'profile', 'settings', 'notifications'];
+    const panelTitle = document.getElementById('panelTitle');
+
+    document.querySelectorAll('.nav-item[data-panel]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = link.dataset.panel;
+        panels.forEach(p => {
+          document.getElementById(`panel-${p}`).style.display = p === target ? 'block' : 'none';
+        });
+        document.querySelectorAll('.nav-item[data-panel]').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        panelTitle.textContent = link.querySelector(':not(.nav-icon)').textContent.trim();
+      });
+    });
+  </script>
+</body>
+</html>
